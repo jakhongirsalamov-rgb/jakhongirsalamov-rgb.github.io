@@ -83,6 +83,7 @@ input,select,textarea{font:400 1rem var(--sans);padding:13px 14px;border:1px sol
 .submit{background:var(--green);color:var(--white);justify-self:start}
 .status{grid-column:1/-1;font-weight:600;color:var(--green)}
 footer{background:var(--navy);color:#A9B8C8;padding:40px 0;font-size:.88rem}
+.social{display:flex;gap:10px;flex-wrap:wrap}.social a{font-weight:700;color:var(--green);border:1px solid var(--green);padding:8px 14px}.social a:hover{background:var(--green);color:var(--white)}footer .social a{color:var(--gold);border-color:var(--gold)}footer .social a:hover{background:var(--gold);color:var(--navy)}
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 @media(max-width:1060px){nav{display:none}}
 @media(max-width:900px){
@@ -219,7 +220,7 @@ footer{padding-bottom:96px}
 
 <section class="block order" id="order">
   <div class="wrap ogrid">
-    <div><h2 data-i="oTitle"></h2><p data-i="oLead"></p></div>
+    <div><h2 data-i="oTitle"></h2><p data-i="oLead"></p><p class="social"><a href="https://t.me/arzumchik" target="_blank" rel="noopener">Telegram</a><a href="https://instagram.com/arzumchik" target="_blank" rel="noopener">Instagram</a></p></div>
     <form id="form">
       <label><span data-i="fName"></span><input name="name" autocomplete="name" required></label>
       <label><span data-i="fCompany"></span><input name="company" autocomplete="organization"></label>
@@ -238,7 +239,7 @@ footer{padding-bottom:96px}
 </section>
 </main>
 
-<footer><div class="wrap"><span>© 2026 Jakhongir Salamov</span><span data-i="foot"></span></div></footer>
+<footer><div class="wrap"><span>© 2026 Jakhongir Salamov</span><span class="social"><a href="https://t.me/arzumchik" target="_blank" rel="noopener">Telegram</a><a href="https://instagram.com/arzumchik" target="_blank" rel="noopener">Instagram</a></span><span data-i="foot"></span></div></footer>
 
 <button type="button" class="btn chat-toggle" id="chatToggle" aria-expanded="false" aria-controls="chat"><span class="dot"></span><span data-i="cName"></span></button>
 <div class="chat" id="chat" role="dialog" aria-labelledby="chatTitle" hidden>
