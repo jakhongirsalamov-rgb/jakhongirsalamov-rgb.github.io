@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jakhongir Salamov — moliya va MHXS xizmatlari</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{--sans:Manrope,system-ui,sans-serif;--navy:#0B1F33;--navy2:#132D47;--paper:#F6F4EF;--white:#fff;--green:#0F6B57;--bronze:#B08A4A;--bronze2:#D4B57C;--ink:#16212C;--mute:#5A6775;--line:#DDD8CC}
+/* Manrope has no Қ Ғ Ҳ Ә etc. */
+html:lang(kk),html:lang(ky),html:lang(tg){--sans:Inter,system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.6}
+h1,h2,h3,.serif{font-family:'Source Serif 4',Georgia,serif;font-weight:600;line-height:1.15;letter-spacing:-.01em}
+h1{font-size:clamp(2.2rem,4.6vw,3.9rem)}
+h2{font-size:clamp(1.8rem,3.2vw,2.7rem)}
+h3{font-size:1.35rem}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--bronze);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+header{position:sticky;top:0;z-index:10;background:var(--navy);color:var(--white);border-bottom:1px solid #ffffff1f}
+.bar{display:flex;align-items:center;gap:28px;height:76px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;margin-right:auto;white-space:nowrap}
+.key{width:104px;height:34px;flex:none}
+.mono{width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--bronze2);color:var(--bronze2);font-family:'Source Serif 4',serif;font-size:1.05rem}
+nav{display:flex;gap:26px;font-size:.93rem}
+nav a{color:#D5DEE8}nav a:hover{color:var(--white)}
+.langs{display:flex;border:1px solid #ffffff33}
+.langs button{font:600 .8rem var(--sans);background:none;border:0;color:#D5DEE8;padding:7px 10px;cursor:pointer}
+.langs button[aria-pressed=true]{background:var(--white);color:var(--navy)}
+.btn{display:inline-block;font:700 .95rem var(--sans);padding:14px 26px;border:1px solid transparent;cursor:pointer}
+.gold{background:var(--bronze2);color:var(--navy)}.gold:hover{background:#E2C895}
+.ghost{border-color:#ffffff55;color:var(--white)}.ghost:hover{border-color:var(--white)}
+.hero{background:var(--navy);color:var(--white);padding:88px 0 96px;background-image:linear-gradient(#ffffff0a 1px,transparent 1px);background-size:100% 48px}
+.hgrid{display:grid;grid-template-columns:1.15fr .85fr;gap:64px;align-items:center}
+.kicker{display:flex;align-items:center;gap:12px;color:var(--bronze2);font-weight:600;font-size:.9rem;margin-bottom:22px}
+.kicker::before{content:"";width:36px;height:1px;background:var(--bronze2)}
+.hero p.lead{color:#C3CFDC;font-size:1.13rem;max-width:34em;margin:24px 0 34px}
+.actions{display:flex;gap:14px;flex-wrap:wrap}
+.ledger{background:var(--white);color:var(--ink);padding:28px;border-top:4px solid var(--bronze);box-shadow:0 30px 60px #00000055}
+.ledger h3{font-size:1.15rem}
+.ledger table{width:100%;border-collapse:collapse;margin:18px 0 14px;font-size:.92rem}
+.ledger th{text-align:left;font-size:.75rem;color:var(--mute);font-weight:600;padding-bottom:8px;border-bottom:1px solid var(--ink)}
+.ledger td{padding:11px 0;border-bottom:1px solid var(--line)}
+.ledger td:last-child,.ledger th:last-child{text-align:right;color:var(--green);font-weight:700}
+.note{font-size:.78rem;color:var(--mute)}
+.facts{background:var(--white);border-bottom:1px solid var(--line)}
+.fgrid{display:grid;grid-template-columns:repeat(3,1fr)}
+.fact{padding:34px 28px;border-left:1px solid var(--line)}
+.fact:first-child{border-left:0;padding-left:0}
+.fact b{display:block;font-family:'Source Serif 4',serif;font-size:2.1rem;color:var(--green);line-height:1.2}
+.fact span{font-size:.9rem;color:var(--mute)}
+section.block{padding:96px 0}
+.head{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;margin-bottom:48px}
+.head p{color:var(--mute);max-width:32em}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.card{background:var(--white);padding:34px 30px;display:flex;flex-direction:column;gap:14px;border-top:3px solid transparent;transition:border-color .2s}
+.card:hover{border-top-color:var(--bronze)}
+.card p{color:var(--mute);font-size:.95rem}
+.card a{margin-top:auto;font-weight:700;color:var(--green);font-size:.9rem}
+.dark{background:var(--navy);color:var(--white)}.dark .head p{color:#C3CFDC}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;border-top:1px solid var(--bronze2);padding-top:22px}
+.steps li::before{content:"0" counter(s);display:block;color:var(--bronze2);font-family:'Source Serif 4',serif;font-size:1.6rem;margin-bottom:12px}
+.steps p{color:#C3CFDC;font-size:.93rem;margin-top:8px}
+.about p{margin-top:18px;color:var(--mute);max-width:46em}
+.tag{font-size:.78rem;font-weight:700;color:#7A5A22;border:1px solid var(--bronze);padding:4px 10px;white-space:nowrap}
+.posts{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.post{border-top:2px solid var(--ink);padding-top:20px}
+.post small{color:var(--green);font-weight:700}
+.post h3{margin:10px 0}
+.post p{color:var(--mute);font-size:.93rem}
+.order{background:var(--white);border-top:1px solid var(--line)}
+.ogrid{display:grid;grid-template-columns:.85fr 1.15fr;gap:72px}
+.ogrid p{color:var(--mute);margin-top:18px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+label{font-size:.85rem;font-weight:700;display:flex;flex-direction:column;gap:6px}
+.full{grid-column:1/-1}
+input,select,textarea{font:400 1rem var(--sans);padding:13px 14px;border:1px solid #BDB7A8;background:var(--paper);color:var(--ink);width:100%;border-radius:0}
+.submit{background:var(--green);color:var(--white);justify-self:start}
+.status{grid-column:1/-1;font-weight:600;color:var(--green)}
+footer{background:var(--navy);color:#A9B8C8;padding:40px 0;font-size:.88rem}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media(max-width:1060px){nav{display:none}}
+@media(max-width:900px){
+.hgrid,.head,.about,.ogrid{grid-template-columns:1fr;gap:40px}
+.head{gap:16px}
+.cards,.posts{grid-template-columns:1fr 1fr}
+.steps,.fgrid{grid-template-columns:1fr 1fr}
+.fact:nth-child(3){grid-column:1/-1;border-left:0;padding-left:0;border-top:1px solid var(--line)}
+}
+@media(max-width:600px){
+.wrap{padding:0 20px}
+.cards,.posts,.steps,form{grid-template-columns:1fr}
+.bar{gap:10px}.brand{gap:8px;font-size:.85rem}.mono{width:34px;height:34px}.key{width:66px;height:22px}.langs button{padding:6px 4px;font-size:.72rem}
+.hero{padding:56px 0 64px}
+section.block{padding:64px 0}
+.fact{padding:22px 14px}
+.actions .btn{width:100%;text-align:center}
+}
+.chat-toggle{position:fixed;right:20px;bottom:20px;z-index:30;display:flex;align-items:center;gap:10px;box-shadow:0 10px 30px #0006;background:var(--green);color:var(--white)}
+.dot{width:8px;height:8px;border-radius:50%;background:#7CE0B8}
+.chat{position:fixed;right:20px;bottom:84px;z-index:30;width:370px;max-width:calc(100vw - 32px);height:520px;max-height:calc(100vh - 170px);display:flex;flex-direction:column;background:var(--white);border:1px solid var(--line);box-shadow:0 24px 60px #0B1F3355}
+.chat[hidden]{display:none}
+.chat-head{background:var(--navy);color:var(--white);padding:14px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid var(--bronze)}
+.chat-head small{display:block;color:#C3CFDC;font-size:.75rem}
+.chat-head button{background:none;border:0;color:var(--white);font-size:1.4rem;cursor:pointer;line-height:1;padding:6px}
+.log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:var(--paper)}
+.msg{max-width:85%;padding:10px 13px;font-size:.9rem;background:var(--white);border:1px solid var(--line);align-self:flex-start;overflow-wrap:anywhere}
+.msg.me{align-self:flex-end;background:var(--navy);color:var(--white);border-color:var(--navy)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px;border-top:1px solid var(--line)}
+.chips button{font:600 .8rem var(--sans);padding:7px 10px;background:none;border:1px solid var(--green);color:var(--green);cursor:pointer}
+.chat form{display:flex;gap:8px;padding:0 12px 12px}
+.chat input{flex:1;min-width:0;padding:10px 12px;font-size:.95rem}
+.chat form button{padding:10px 12px;font-size:.85rem}
+footer{padding-bottom:96px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="Jakhongir Salamov"><span class="mono">JS</span><svg class="key" viewBox="8 6 128 42" aria-hidden="true" fill="#D4B57C"><path d="M48 25.5C66 25.1 86 26.1 106 25.6L131 25.8C133 25.87 134 26.67 134 28.2C134 29.67 133 30.43 131 30.5L106 30.1C85 29.8 66 30.7 48 30.1Z"/><path d="M58 23.6L58.3 32M63 24.3L63.2 31.5M109 24.5L109.2 31.4" stroke="#D4B57C" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M116 29L132 29.4L131.8 43.5L125.6 43.3V38.6H122.1L122 43.5L116.2 43.2Z"/><path fill-rule="evenodd" d="M21.2 20.2C17.3 7.3 42.7 5.8 43.2 20.1C54.5 17.8 59.2 32.2 50.6 38.5C45.8 42.3 39.4 42 32.7 47C26.6 42.2 19 42.8 13.9 38.4C5.2 31 10.9 17.5 21.2 20.2ZM25.8 25.3C13.3 17.2 9.7 32 17 36C21.8 38.7 27.1 39.4 32.6 43C38 39.5 44.6 38.8 48.6 35.7C55 30.6 50.1 18.8 39 25.1C43 14.6 33.8 10.5 28.5 14.1C25.1 16.2 24.4 20.4 25.8 25.3Z"/><path d="M32.5 17.1C35.3 20.7 37.1 23 35.4 26.6L34 31.7C36.2 27 39.7 25.2 42.4 27.3C45.2 29.8 42.6 33.2 39.9 33.5C41.1 31.5 40 30.7 38.9 31.2C37.1 31.7 36.3 33.6 35.5 35H38.2L38.1 37.4L34.4 37.5L35.8 40.9L32.6 43.7L29.4 41L30.7 37.5L27 37.3V35H29.6C28.9 33.4 28 31.9 26.3 31.3C24.9 30.7 24 31.7 25.2 33.5C22.1 33.1 20.1 29.8 22.6 27.4C25.4 25 29 27.4 31 31.7L29.6 26.5C28 23.1 29.6 20.5 32.5 17.1Z"/></svg></a>
+    <nav>
+      <a href="#services" data-i="nServices"></a>
+      <a href="#process" data-i="nProcess"></a>
+      <a href="#about" data-i="nAbout"></a>
+      <a href="#insights" data-i="nInsights"></a>
+      <a href="#order" data-i="nOrder"></a>
+    </nav>
+    <div class="langs" role="group" aria-label="Language">
+      <button type="button" data-l="uz">UZ</button><button type="button" data-l="ru">RU</button><button type="button" data-l="en">EN</button><button type="button" data-l="kk" title="Қазақша">KZ</button><button type="button" data-l="ky" title="Кыргызча">KG</button><button type="button" data-l="tg" title="Тоҷикӣ">TJ</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="wrap hgrid">
+    <div>
+      <div class="kicker" data-i="kicker"></div>
+      <h1 data-i="h1"></h1>
+      <p class="lead" data-i="lead"></p>
+      <div class="actions">
+        <a class="btn gold" href="#order" data-i="cta"></a>
+        <a class="btn ghost" href="#about" data-i="cta2"></a>
+      </div>
+    </div>
+    <div class="ledger">
+      <h3 data-i="lTitle"></h3>
+      <table>
+        <thead><tr><th data-i="lArea"></th><th data-i="lStd"></th></tr></thead>
+        <tbody>
+          <tr><td data-i="l1"></td><td>IAS 16</td></tr>
+          <tr><td data-i="l2"></td><td>IFRS 16</td></tr>
+          <tr><td data-i="l3"></td><td>IFRS 15</td></tr>
+          <tr><td data-i="l4"></td><td>IFRS 9</td></tr>
+          <tr><td data-i="l5"></td><td>IAS 12</td></tr>
+        </tbody>
+      </table>
+      <div class="note" data-i="lNote"></div>
+    </div>
+  </div>
+</div>
+
+<div class="facts">
+  <div class="wrap fgrid">
+    <div class="fact"><b data-i="f1b"></b><span data-i="f1"></span></div>
+    <div class="fact"><b>3</b><span data-i="f3"></span></div>
+    <div class="fact"><b>2</b><span data-i="f4"></span></div>
+  </div>
+</div>
+
+<section class="block" id="services">
+  <div class="wrap">
+    <div class="head"><h2 data-i="sTitle"></h2><p data-i="sLead"></p></div>
+    <div class="cards">
+      <article class="card"><h3 data-i="s1"></h3><p data-i="s1d"></p><a href="#order" data-s="s1" data-i="order"></a></article>
+      <article class="card"><h3 data-i="s2"></h3><p data-i="s2d"></p><a href="#order" data-s="s2" data-i="order"></a></article>
+      <article class="card"><h3 data-i="s3"></h3><p data-i="s3d"></p><a href="#order" data-s="s3" data-i="order"></a></article>
+      <article class="card"><h3 data-i="s4"></h3><p data-i="s4d"></p><a href="#order" data-s="s4" data-i="order"></a></article>
+      <article class="card"><h3 data-i="s5"></h3><p data-i="s5d"></p><a href="#order" data-s="s5" data-i="order"></a></article>
+      <article class="card"><h3 data-i="s6"></h3><p data-i="s6d"></p><a href="#order" data-s="s6" data-i="order"></a></article>
+    </div>
+  </div>
+</section>
+
+<section class="block dark" id="process">
+  <div class="wrap">
+    <div class="head"><h2 data-i="pTitle"></h2><p data-i="pLead"></p></div>
+    <ol class="steps">
+      <li><h3 data-i="p1"></h3><p data-i="p1d"></p></li>
+      <li><h3 data-i="p2"></h3><p data-i="p2d"></p></li>
+      <li><h3 data-i="p3"></h3><p data-i="p3d"></p></li>
+      <li><h3 data-i="p4"></h3><p data-i="p4d"></p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="block" id="about">
+  <div class="wrap about">
+    <div><h2 data-i="aTitle"></h2><p data-i="a1"></p></div>
+  </div>
+</section>
+
+<section class="block" id="insights" style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><h2 data-i="iTitle"></h2><p data-i="iLead"></p></div>
+    <div class="posts">
+      <article class="post"><small data-i="soon"></small><h3 data-i="i1"></h3><p data-i="i1d"></p></article>
+      <article class="post"><small data-i="soon"></small><h3 data-i="i2"></h3><p data-i="i2d"></p></article>
+      <article class="post"><small data-i="soon"></small><h3 data-i="i3"></h3><p data-i="i3d"></p></article>
+    </div>
+  </div>
+</section>
+
+<section class="block order" id="order">
+  <div class="wrap ogrid">
+    <div><h2 data-i="oTitle"></h2><p data-i="oLead"></p></div>
+    <form id="form">
+      <label><span data-i="fName"></span><input name="name" autocomplete="name" required></label>
+      <label><span data-i="fCompany"></span><input name="company" autocomplete="organization"></label>
+      <label><span data-i="fContact"></span><input name="contact" required></label>
+      <label><span data-i="fService"></span>
+        <select name="service" id="service">
+          <option value="s1" data-i="s1"></option><option value="s2" data-i="s2"></option><option value="s3" data-i="s3"></option>
+          <option value="s4" data-i="s4"></option><option value="s5" data-i="s5"></option><option value="s6" data-i="s6"></option>
+        </select>
+      </label>
+      <label class="full"><span data-i="fMsg"></span><textarea name="message" rows="4" required></textarea></label>
+      <button class="btn submit" type="submit" data-i="send"></button>
+      <div class="status" role="status" id="status"></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Jakhongir Salamov</span><span data-i="foot"></span></div></footer>
+
+<button type="button" class="btn chat-toggle" id="chatToggle" aria-expanded="false" aria-controls="chat"><span class="dot"></span><span data-i="cName"></span></button>
+<div class="chat" id="chat" role="dialog" aria-labelledby="chatTitle" hidden>
+  <div class="chat-head"><div><strong id="chatTitle" data-i="cName"></strong><small data-i="cSub"></small></div><button type="button" id="chatClose" aria-label="Close">×</button></div>
+  <div class="log" id="log" aria-live="polite"></div>
+  <div class="chips" id="chips"></div>
+  <form id="chatForm"><input id="chatInput" autocomplete="off" maxlength="500"><button class="btn submit" type="submit" data-i="send"></button></form>
+</div>
+
+<script>
+// Each entry: [uz, ru, en]
+const T={
+cName:["Virtual kotib","Виртуальный секретарь","Virtual assistant"],
+cSub:["Avtomatik javob beradi","Отвечает автоматически","Automated replies"],
+cHello:["Assalomu alaykum! Men saytning virtual kotibiman. Xizmatlar haqida savol bering yoki buyurtma qoldiring.","Здравствуйте! Я виртуальный секретарь сайта. Спросите об услугах или оставьте заявку.","Hello! I am this site's virtual assistant. Ask about services or leave a request."],
+cPh:["Savolingizni yozing…","Напишите вопрос…","Type your question…"],
+cqS:["Xizmatlar","Услуги","Services"],
+cqP:["Narx va muddat","Стоимость и сроки","Fees and timing"],
+cqQ:["Tillar", "Языки", "Languages"],
+cqO:["Buyurtma beriş","Оставить заявку","Send a request"],
+caS:["Xizmatlar: MHXSga transformatsiya, moliyaviy tahlil, boşqaruv hisoboti, byudjet va prognoz, auditga tayyorgarlik, jamoani öqitiş.","Услуги: трансформация в МСФО, финансовый анализ, управленческая отчётность, бюджет и прогноз, подготовка к аудиту, обучение команды.","Services: IFRS transformation, financial analysis, management reporting, budgets and forecasts, audit readiness, team training."],
+caP:["Narx va muddat iş hajmiga boğliq. Ular dastlabki suhbatdan keyin yozma ravişda beriladi.","Стоимость и сроки зависят от объёма работ. Их пришлют письменно после первого разговора.","Fee and timing depend on the scope. You get them in writing after a first conversation."],
+caQ:["Iş tillari: özbek, rus, ingliz.", "Рабочие языки: узбекский, русский, английский.", "Working languages: Uzbek, Russian, English."],
+caX:["Bu savolga aniq javob bera olmayman. Buyurtma qoldirsangiz, mutaxassisning özi javob beradi.","На этот вопрос я не могу ответить точно. Оставьте заявку, и специалист ответит сам.","I can't answer that reliably. Leave a request and the specialist will reply."],
+cName1:["Ismingiz nima?","Как вас зовут?","What is your name?"],
+cAsk2:["Siz bilan qanday boğlanamiz: telefon, email, Telegram yoki Instagram?", "Как с вами связаться: телефон, email, Telegram или Instagram?", "How can we reach you: phone, email, Telegram or Instagram?"],
+cAsk3:["Vazifani qisqaça yozing.","Коротко опишите задачу.","Briefly describe the task."],
+cDone:["Rahmat. Maʼlumotlarni buyurtma formasiga köçirdim. Diqqat: bu prototip, ariza hali heç qayerga yuborilmaydi.","Спасибо. Я перенёс данные в форму заявки. Внимание: это прототип, заявка пока никуда не отправляется.","Thank you. I copied your details into the request form. Note: this is a prototype, nothing is sent yet."],
+nServices:["Xizmatlar","Услуги","Services"],
+nProcess:["Iş tartibi","Как я работаю","Process"],
+nAbout:["Men haqimda","Обо мне","About"],
+nInsights:["Maqolalar","Статьи","Insights"],
+nOrder:["Buyurtma","Заказать","Contact"],
+kicker:["MHXS, moliyaviy tahlil va hisobot","МСФО, финансовый анализ и отчётность","IFRS, financial analysis and reporting"],
+h1:["Raqamlaringiz aniq qarorga aylansin","Ваши цифры — основа точных решений","Turn your numbers into clear decisions"],
+lead:["Mahalliy va xorijiy kompaniyalarga MHXS hisobotlari, moliyaviy tahlil va boşqaruv hisobi böyiça yordam beraman.","Помогаю местным и иностранным компаниям с отчётностью по МСФО, финансовым анализом и управленческим учётом.","I help local and international companies with IFRS reporting, financial analysis and management accounting."],
+cta:["Xizmatga buyurtma beriş","Заказать услугу","Request a service"],
+cta2:["Avval tanişiş","Сначала познакомиться","Get to know me first"],
+lTitle:["MHXSga ötişda asosiy yönalişlar","Ключевые участки перехода на МСФО","Key areas in an IFRS transition"],
+lArea:["Hisob uçastkasi","Участок учёта","Accounting area"],
+lStd:["Standart","Стандарт","Standard"],
+l1:["Asosiy vositalar","Основные средства","Property, plant and equipment"],
+l2:["Ijara","Аренда","Leases"],
+l3:["Tuşum","Выручка","Revenue"],
+l4:["Moliyaviy instrumentlar","Финансовые инструменты","Financial instruments"],
+l5:["Foyda soliği","Налог на прибыль","Income taxes"],
+lNote:["Qaysi standart qöllanilişi korxona faoliyatiga boğliq.","Набор стандартов зависит от деятельности компании.","Which standards apply depends on the business."],
+f1b:["MHXS","МСФО","IFRS"],
+f1:["asosiy ixtisoslik","основная специализация","core specialism"],
+f3:["iş tili: özbek, rus, ingliz","рабочих языка: узбекский, русский, английский","working languages: Uzbek, Russian, English"],
+f4:["bozor: mahalliy va xorijiy kompaniyalar","рынка: местные и иностранные компании","markets: local and international companies"],
+sTitle:["Xizmatlar","Услуги","Services"],
+sLead:["Vazifangizga mos xizmatni tanlang. Hajm, muddat va narx dastlabki suhbatdan keyin kelişiladi.","Выберите услугу под вашу задачу. Объём, сроки и стоимость согласуем после первого разговора.","Choose what fits your task. Scope, timing and fee are agreed after a first conversation."],
+s1:["MHXSga transformatsiya","Трансформация в МСФО","IFRS transformation"],
+s1d:["Milliy standartlar (BHMS) böyiça hisobotni MHXSga ötkaziş, tuzatişlar va izohlar.","Перевод отчётности по НСБУ в МСФО: корректировки и примечания.","Converting national-standard (NAS) accounts to IFRS, with adjustments and notes."],
+s2:["Moliyaviy tahlil","Финансовый анализ","Financial analysis"],
+s2d:["Likvidlik, rentabellik va qarz yuki koeffitsiyentlari, rahbar uçun tuşunarli xulosa.","Ликвидность, рентабельность, долговая нагрузка и понятные выводы для руководителя.","Liquidity, profitability and leverage ratios, with plain conclusions for management."],
+s3:["Boşqaruv hisoboti","Управленческая отчётность","Management reporting"],
+s3d:["Haftalik va oylik körsatkiçlar, pul oqimi va xarajatlar nazorati.","Еженедельные и ежемесячные показатели, денежный поток и контроль расходов.","Weekly and monthly indicators, cash flow and cost control."],
+s4:["Byudjet va prognoz","Бюджет и прогноз","Budgets and forecasts"],
+s4d:["Byudjet tuziş, pul oqimi prognozi va ssenariylar tahlili.","Бюджетирование, прогноз денежных потоков и сценарный анализ.","Budgeting, cash-flow forecasting and scenario analysis."],
+s5:["Auditga tayyorgarlik","Подготовка к аудиту","Audit readiness"],
+s5d:["Hujjatlar, soliştirişlar va işçi jadvallarni tekşiruvga tayyorlaş.","Подготовка документов, сверок и рабочих таблиц к проверке.","Preparing documents, reconciliations and schedules before the auditors arrive."],
+s6:["Jamoani öqitiş","Обучение команды","Team training"],
+s6d:["Buxgalteriya jamoasi uçun MHXS böyiça amaliy maşğulotlar.","Практические занятия по МСФО для бухгалтерии.","Practical IFRS sessions for your accounting team."],
+order:["Buyurtma beriş →","Заказать →","Request →"],
+pTitle:["Iş qanday boradi","Как строится работа","How we work"],
+pLead:["Har bir bosqiçda nima olişingizni oldindan bilasiz.","На каждом этапе вы заранее знаете, что получите.","At every stage you know in advance what you will receive."],
+p1:["Tanişuv","Знакомство","Conversation"],
+p1d:["Vazifa, muddat va mavjud ma’lumotlarni aniqlaymiz.","Уточняем задачу, сроки и имеющиеся данные.","We clarify the task, the deadline and the data you have."],
+p2:["Taklif","Предложение","Proposal"],
+p2d:["Iş hajmi, natija va narx yozma beriladi.","Объём работ, результат и стоимость — письменно.","Scope, deliverables and fee, in writing."],
+p3:["Bajariş","Работа","Delivery"],
+p3d:["Oraliq natijalar bilan muntazam xabardor bölasiz.","Регулярно получаете промежуточные результаты.","You see interim results as the work goes."],
+p4:["Topşiriş","Сдача","Handover"],
+p4d:["Hisobot, izohlar va keyingi qadamlar tuşuntiriladi.","Объясняю отчёт, выводы и следующие шаги.","I walk you through the report and next steps."],
+aTitle:["Men haqimda","Обо мне","About me"],
+a1:["Men moliyaviy hisobot va tahlil bilan şuğullanadigan mutaxassisman. Maqsadim — hisobot faqat topşiriş uçun emas, qaror qabul qiliş uçun ham xizmat qilsin.","Я специалист по финансовой отчётности и анализу. Моя цель — чтобы отчётность служила не только для сдачи, но и для принятия решений.","I specialise in financial reporting and analysis. My aim is for reports to drive decisions, not just meet a filing date."],
+iTitle:["Maqolalar","Статьи","Insights"],
+iLead:["Yaqin orada yoziladigan mavzular.","Темы, о которых скоро напишу.","Topics I plan to write about."],
+soon:["Tez orada","Скоро","Coming soon"],
+i1:["BHMSdan MHXSga: nimadan boşlaş kerak","С НСБУ на МСФО: с чего начать","From NAS to IFRS: where to start"],
+i1d:["Birinçi hisobotdan oldingi amaliy röyxat.","Практический список перед первой отчётностью.","A practical checklist before your first statements."],
+i2:["IFRS 16: ijara balansda","IFRS 16: аренда на балансе","IFRS 16: leases on the balance sheet"],
+i2d:["Koeffitsiyentlarga qanday ta’sir qiladi.","Как это меняет коэффициенты.","What it does to your ratios."],
+i3:["Rahbar uçun 5 körsatkiç","5 показателей для руководителя","Five numbers for managers"],
+i3d:["Har hafta nimani kuzatiş kerak.","За чем следить каждую неделю.","What to watch every week."],
+oTitle:["Buyurtma qoldiring","Оставьте заявку","Send a request"],
+oLead:["Vazifangizni qisqaça yozing. Siz bilan boğlanib, dastlabki suhbat vaqtini kelişamiz.","Коротко опишите задачу. Я свяжусь с вами и согласую время первого разговора.","Describe your task briefly. I will get in touch to arrange a first conversation."],
+fName:["Ismingiz","Ваше имя","Your name"],
+fCompany:["Kompaniya","Компания","Company"],
+fContact:["Telefon, email, Telegram yoki Instagram", "Телефон, email, Telegram или Instagram", "Phone, email, Telegram or Instagram"],
+fService:["Xizmat","Услуга","Service"],
+fMsg:["Vazifa haqida","О задаче","About the task"],
+send:["Yuboriş","Отправить","Send"],
+sent:["Bu hozirça prototip: ariza yuborilmadi. Yuboriş kanali keyin ulanadi.","Это прототип: заявка не отправлена. Канал отправки подключим позже.","This is a prototype: your request was not sent. Delivery will be connected later."],
+foot:["MHXS va moliyaviy tahlil xizmatlari","Услуги по МСФО и финансовому анализу","IFRS and financial analysis services"]
+};
+// Kazakh, Kyrgyz, Tajik
+const X={"cName":["Виртуалды хатшы","Виртуалдык катчы","Котиби виртуалӣ"],"cSub":["Автоматты түрде жауап береді","Автоматтык түрдө жооп берет","Худкор ҷавоб медиҳад"],"cHello":["Сәлеметсіз бе! Мен сайттың виртуалды хатшысымын. Қызметтер туралы сұраңыз немесе өтінім қалдырыңыз.","Саламатсызбы! Мен сайттын виртуалдык катчысымын. Кызматтар тууралуу сураңыз же буйрутма калтырыңыз.","Салом! Ман котиби виртуалии сомона ҳастам. Дар бораи хизматҳо пурсед ё дархост гузоред."],"cPh":["Сұрағыңызды жазыңыз…","Сурооңузду жазыңыз…","Саволи худро нависед…"],"cqS":["Қызметтер","Кызматтар","Хизматҳо"],"cqP":["Баға мен мерзім","Баасы жана мөөнөтү","Нарх ва мӯҳлат"],"cqQ":["Тілдер","Тилдер","Забонҳо"],"cqO":["Өтінім қалдыру","Буйрутма берүү","Фиристодани дархост"],"caS":["Қызметтер: ХҚЕС-ке трансформация, қаржылық талдау, басқару есептілігі, бюджет және болжам, аудитке дайындық, команданы оқыту.","Кызматтар: ФОЭСке трансформация, финансылык талдоо, башкаруу отчеттуулугу, бюджет жана божомол, аудитке даярдоо, команданы окутуу.","Хизматҳо: гузариш ба СБҲМ, таҳлили молиявӣ, ҳисоботи идоракунӣ, буҷет ва пешгӯӣ, омодагӣ ба аудит, омӯзиши даста."],"caP":["Баға мен мерзім жұмыс көлеміне байланысты. Олар алғашқы әңгімеден кейін жазбаша беріледі.","Баасы жана мөөнөтү иштин көлөмүнө жараша болот. Алар алгачкы сүйлөшүүдөн кийин жазуу түрүндө берилет.","Нарх ва мӯҳлат ба ҳаҷми кор вобаста аст. Онҳо пас аз сӯҳбати аввал хаттӣ дода мешаванд."],"caQ":["Жұмыс тілдері: өзбек, орыс, ағылшын.","Иш тилдери: өзбек, орус, англис.","Забонҳои корӣ: ӯзбекӣ, русӣ, англисӣ."],"caX":["Бұл сұраққа нақты жауап бере алмаймын. Өтінім қалдырсаңыз, маман өзі жауап береді.","Бул суроого так жооп бере албайм. Буйрутма калтырсаңыз, адис өзү жооп берет.","Ба ин савол ҷавоби дақиқ дода наметавонам. Дархост гузоред, мутахассис худаш ҷавоб медиҳад."],"cName1":["Атыңыз кім?","Атыңыз ким?","Номи шумо чист?"],"cAsk2":["Сізбен қалай байланысамыз: телефон, email, Telegram немесе Instagram?","Сиз менен кантип байланышабыз: телефон, email, Telegram же Instagram?","Бо шумо чӣ тавр тамос гирем: телефон, email, Telegram ё Instagram?"],"cAsk3":["Тапсырманы қысқаша жазыңыз.","Тапшырманы кыскача жазыңыз.","Вазифаро мухтасар нависед."],"cDone":["Рақмет. Деректерді өтінім формасына көшірдім. Назар аударыңыз: бұл прототип, өтінім әзірге ешқайда жіберілмейді.","Рахмат. Маалыматты буйрутма формасына көчүрдүм. Көңүл буруңуз: бул прототип, буйрутма азырынча эч жакка жөнөтүлбөйт.","Ташаккур. Маълумотро ба шакли дархост гузаронидам. Диққат: ин прототип аст, дархост ҳоло ба ҷое фиристода намешавад."],"nServices":["Қызметтер","Кызматтар","Хизматҳо"],"nProcess":["Жұмыс тәртібі","Иш тартиби","Тартиби кор"],"nAbout":["Мен туралы","Мен жөнүндө","Дар бораи ман"],"nInsights":["Мақалалар","Макалалар","Мақолаҳо"],"nOrder":["Тапсырыс","Буйрутма","Дархост"],"kicker":["ХҚЕС, қаржылық талдау және есептілік","ФОЭС, финансылык талдоо жана отчеттуулук","СБҲМ, таҳлили молиявӣ ва ҳисобот"],"h1":["Сандарыңыз нақты шешімге айналсын","Сандарыңыз так чечимге айлансын","Бигзор рақамҳои шумо ба қарори дақиқ табдил ёбанд"],"lead":["Жергілікті және шетелдік компанияларға ХҚЕС есептілігі, қаржылық талдау және басқару есебі бойынша көмектесемін.","Жергиликтүү жана чет элдик компанияларга ФОЭС отчеттуулугу, финансылык талдоо жана башкаруу эсеби боюнча жардам берем.","Ба ширкатҳои маҳаллӣ ва хориҷӣ оид ба ҳисоботи СБҲМ, таҳлили молиявӣ ва баҳисобгирии идоракунӣ кӯмак мерасонам."],"cta":["Қызметке тапсырыс беру","Кызматка буйрутма берүү","Фармоиш додани хизмат"],"cta2":["Алдымен танысу","Адегенде таанышуу","Аввал шинос шудан"],"lTitle":["ХҚЕС-ке көшудің негізгі бағыттары","ФОЭСке өтүүнүн негизги багыттары","Самтҳои асосии гузариш ба СБҲМ"],"lArea":["Есеп учаскесі","Эсеп тилкеси","Қисмати баҳисобгирӣ"],"lStd":["Стандарт","Стандарт","Стандарт"],"l1":["Негізгі құралдар","Негизги каражаттар","Воситаҳои асосӣ"],"l2":["Жалдау","Ижара","Иҷора"],"l3":["Түсім","Киреше","Даромад"],"l4":["Қаржы құралдары","Финансылык инструменттер","Воситаҳои молиявӣ"],"l5":["Пайда салығы","Пайда салыгы","Андоз аз фоида"],"lNote":["Қай стандарт қолданылатыны кәсіпорын қызметіне байланысты.","Кайсы стандарт колдонулары ишкананын ишине жараша болот.","Татбиқи стандартҳо ба фаъолияти корхона вобаста аст."],"f1b":["ХҚЕС","ФОЭС","СБҲМ"],"f1":["негізгі мамандану","негизги адистешүү","ихтисоси асосӣ"],"f3":["жұмыс тілі: өзбек, орыс, ағылшын","иш тили: өзбек, орус, англис","забони корӣ: ӯзбекӣ, русӣ, англисӣ"],"f4":["нарық: жергілікті және шетелдік компаниялар","рынок: жергиликтүү жана чет элдик компаниялар","бозор: ширкатҳои маҳаллӣ ва хориҷӣ"],"sTitle":["Қызметтер","Кызматтар","Хизматҳо"],"sLead":["Міндетіңізге сай қызметті таңдаңыз. Көлемі, мерзімі мен бағасы алғашқы әңгімеден кейін келісіледі.","Милдетиңизге ылайык кызматты тандаңыз. Көлөмү, мөөнөтү жана баасы алгачкы сүйлөшүүдөн кийин макулдашылат.","Хизмати ба вазифаатон мувофиқро интихоб кунед. Ҳаҷм, мӯҳлат ва нарх пас аз сӯҳбати аввал мувофиқа мешаванд."],"s1":["ХҚЕС-ке трансформация","ФОЭСке трансформация","Гузариш ба СБҲМ"],"s1d":["Ұлттық стандарттар бойынша есептілікті ХҚЕС-ке көшіру, түзетулер мен ескертпелер.","Улуттук стандарттар боюнча отчеттуулукту ФОЭСке өткөрүү, түзөтүүлөр жана түшүндүрмөлөр.","Гузаронидани ҳисобот аз стандартҳои миллӣ ба СБҲМ, ислоҳҳо ва эзоҳҳо."],"s2":["Қаржылық талдау","Финансылык талдоо","Таҳлили молиявӣ"],"s2d":["Өтімділік, рентабельділік, қарыз жүктемесі және басшыға түсінікті қорытынды.","Ликвиддүүлүк, рентабелдүүлүк, карыз жүгү жана жетекчиге түшүнүктүү корутунду.","Пардохтпазирӣ, даромаднокӣ, сарбории қарз ва хулосаи фаҳмо барои роҳбар."],"s3":["Басқару есептілігі","Башкаруу отчеттуулугу","Ҳисоботи идоракунӣ"],"s3d":["Апталық және айлық көрсеткіштер, ақша ағыны мен шығындарды бақылау.","Жумалык жана айлык көрсөткүчтөр, акча агымы жана чыгымдарды көзөмөлдөө.","Нишондиҳандаҳои ҳафтаина ва моҳона, гардиши пул ва назорати хароҷот."],"s4":["Бюджет және болжам","Бюджет жана божомол","Буҷет ва пешгӯӣ"],"s4d":["Бюджет жасау, ақша ағынын болжау және сценарийлерді талдау.","Бюджет түзүү, акча агымын болжолдоо жана сценарийлерди талдоо.","Тартиби буҷет, пешгӯии гардиши пул ва таҳлили сенарияҳо."],"s5":["Аудитке дайындық","Аудитке даярдоо","Омодагӣ ба аудит"],"s5d":["Құжаттарды, салыстыру актілерін және жұмыс кестелерін тексеруге дайындау.","Документтерди, салыштырууларды жана жумушчу таблицаларды текшерүүгө даярдоо.","Омода кардани ҳуҷҷатҳо, муқоисаҳо ва ҷадвалҳои корӣ барои санҷиш."],"s6":["Команданы оқыту","Команданы окутуу","Омӯзиши даста"],"s6d":["Бухгалтерия үшін ХҚЕС бойынша практикалық сабақтар.","Бухгалтерия үчүн ФОЭС боюнча практикалык сабактар.","Дарсҳои амалӣ оид ба СБҲМ барои муҳосибот."],"order":["Тапсырыс беру →","Буйрутма берүү →","Фармоиш додан →"],"pTitle":["Жұмыс қалай жүреді","Иш кандай жүрөт","Кор чӣ гуна пеш меравад"],"pLead":["Әр кезеңде не алатыныңызды алдын ала білесіз.","Ар бир этапта эмне аларыңызды алдын ала билесиз.","Дар ҳар марҳала пешакӣ медонед, ки чӣ мегиред."],"p1":["Танысу","Таанышуу","Шиносоӣ"],"p1d":["Міндетті, мерзімді және қолда бар деректерді анықтаймыз.","Милдетти, мөөнөттү жана колдо бар маалыматты тактайбыз.","Вазифа, мӯҳлат ва маълумоти мавҷударо муайян мекунем."],"p2":["Ұсыныс","Сунуш","Пешниҳод"],"p2d":["Жұмыс көлемі, нәтижесі мен бағасы жазбаша беріледі.","Иштин көлөмү, натыйжасы жана баасы жазуу түрүндө берилет.","Ҳаҷми кор, натиҷа ва нарх хаттӣ дода мешаванд."],"p3":["Орындау","Аткаруу","Иҷро"],"p3d":["Аралық нәтижелер туралы үнемі хабардар боласыз.","Аралык натыйжалар тууралуу дайыма кабардар болосуз.","Аз натиҷаҳои мобайнӣ мунтазам огоҳ мешавед."],"p4":["Тапсыру","Тапшыруу","Супоридан"],"p4d":["Есеп, қорытынды және келесі қадамдар түсіндіріледі.","Отчет, корутунду жана кийинки кадамдар түшүндүрүлөт.","Ҳисобот, хулосаҳо ва қадамҳои навбатӣ шарҳ дода мешаванд."],"aTitle":["Мен туралы","Мен жөнүндө","Дар бораи ман"],"a1":["Мен қаржылық есептілік пен талдау саласының маманымын. Мақсатым — есептілік тек тапсыру үшін емес, шешім қабылдауға да қызмет етсін.","Мен финансылык отчеттуулук жана талдоо боюнча адисмин. Максатым — отчеттуулук тапшыруу үчүн гана эмес, чечим кабыл алууга да кызмат кылсын.","Ман мутахассиси ҳисоботи молиявӣ ва таҳлил ҳастам. Ҳадафам он аст, ки ҳисобот на танҳо барои супоридан, балки барои қабули қарор низ хизмат кунад."],"iTitle":["Мақалалар","Макалалар","Мақолаҳо"],"iLead":["Жақында жазылатын тақырыптар.","Жакында жазыла турган темалар.","Мавзӯъҳое, ки ба қарибӣ менависам."],"soon":["Жақында","Жакында","Ба зудӣ"],"i1":["Ұлттық стандарттан ХҚЕС-ке: неден бастау керек","Улуттук стандарттан ФОЭСке: эмнеден баштоо керек","Аз стандартҳои миллӣ ба СБҲМ: аз чӣ бояд оғоз кард"],"i1d":["Алғашқы есептілік алдындағы практикалық тізім.","Биринчи отчеттун алдындагы практикалык тизме.","Рӯйхати амалӣ пеш аз ҳисоботи аввал."],"i2":["IFRS 16: жалдау баланста","IFRS 16: ижара баланста","IFRS 16: иҷора дар тавозун"],"i2d":["Коэффициенттерге қалай әсер етеді.","Коэффициенттерге кандай таасир этет.","Ба коэффитсиентҳо чӣ гуна таъсир мерасонад."],"i3":["Басшыға арналған 5 көрсеткіш","Жетекчи үчүн 5 көрсөткүч","5 нишондиҳанда барои роҳбар"],"i3d":["Апта сайын нені бақылау керек.","Жума сайын эмнени көзөмөлдөө керек.","Ҳар ҳафта чиро назорат кардан лозим."],"oTitle":["Өтінім қалдырыңыз","Буйрутма калтырыңыз","Дархост гузоред"],"oLead":["Міндетіңізді қысқаша жазыңыз. Сізбен байланысып, алғашқы әңгіме уақытын келісемін.","Милдетиңизди кыскача жазыңыз. Сиз менен байланышып, алгачкы сүйлөшүү убактысын макулдашам.","Вазифаатонро мухтасар нависед. Бо шумо тамос гирифта, вақти сӯҳбати аввалро мувофиқа мекунам."],"fName":["Атыңыз","Атыңыз","Номи шумо"],"fCompany":["Компания","Компания","Ширкат"],"fContact":["Телефон, email, Telegram немесе Instagram","Телефон, email, Telegram же Instagram","Телефон, email, Telegram ё Instagram"],"fService":["Қызмет","Кызмат","Хизмат"],"fMsg":["Тапсырма туралы","Тапшырма тууралуу","Дар бораи вазифа"],"send":["Жіберу","Жөнөтүү","Фиристодан"],"sent":["Бұл әзірге прототип: өтінім жіберілген жоқ. Жіберу арнасы кейін қосылады.","Бул азырынча прототип: буйрутма жөнөтүлгөн жок. Жөнөтүү каналы кийин кошулат.","Ин ҳоло прототип аст: дархост фиристода нашуд. Канали фиристодан баъдтар пайваст мешавад."],"foot":["ХҚЕС және қаржылық талдау қызметтері","ФОЭС жана финансылык талдоо кызматтары","Хизматҳои СБҲМ ва таҳлили молиявӣ"]};
+for(const k in X)T[k].push(...X[k]);
+const LANGS=['uz','ru','en','kk','ky','tg'];
+const TITLES={uz:"Jakhongir Salamov — moliya va MHXS xizmatlari",ru:"Jakhongir Salamov — МСФО и финансовый анализ",en:"Jakhongir Salamov — IFRS and financial analysis",kk:"Jakhongir Salamov — ХҚЕС және қаржылық талдау",ky:"Jakhongir Salamov — ФОЭС жана финансылык талдоо",tg:"Jakhongir Salamov — СБҲМ ва таҳлили молиявӣ"};
+function setLang(l){
+  const n=LANGS.indexOf(l);
+  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=T[e.dataset.i][n]);
+  document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+  document.documentElement.lang=l;
+  document.title=TITLES[l];
+  document.getElementById('status').textContent='';
+  if(typeof startChat==='function'&&window.chatReady)startChat();
+}
+document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{setLang(b.dataset.l);try{localStorage.setItem('lang-choice',b.dataset.l)}catch(e){}});
+document.querySelectorAll('[data-s]').forEach(a=>a.addEventListener('click',()=>document.getElementById('service').value=a.dataset.s));
+document.getElementById('form').addEventListener('submit',e=>{
+  e.preventDefault();
+  document.getElementById('status').textContent=T.sent[LANGS.indexOf(document.documentElement.lang)];
+});
+// Virtual assistant: scripted, runs in the page, sends nothing
+const idx=()=>LANGS.indexOf(document.documentElement.lang);
+const $=id=>document.getElementById(id);
+let lead=null;
+function say(text,me){const d=document.createElement('div');d.className='msg'+(me?' me':'');d.textContent=text;$('log').appendChild(d);$('log').scrollTop=$('log').scrollHeight}
+const tr=k=>T[k][idx()];
+function startChat(){
+  lead=null;$('log').textContent='';say(tr('cHello'));$('chatInput').placeholder=tr('cPh');$('chatInput').setAttribute('aria-label',tr('cPh'));
+  $('chips').textContent='';
+  [['cqS','caS'],['cqP','caP'],['cqQ','caQ'],['cqO',null]].forEach(([q,a])=>{const b=document.createElement('button');b.type='button';b.textContent=tr(q);
+    b.onclick=()=>{say(tr(q),true);a?(lead=null,say(tr(a))):begin()};$('chips').appendChild(b)});
+}
+function begin(){lead=[];say(tr('cName1'));$('chatInput').focus()}
+function reply(q){
+  if(lead){lead.push(q);
+    if(lead.length===1)return say(tr('cAsk2'));
+    if(lead.length===2)return say(tr('cAsk3'));
+    const f=$('form').elements;f.name.value=lead[0];f.contact.value=lead[1];f.message.value=lead[2];lead=null;say(tr('cDone'));return}
+  const s=q.toLowerCase(),has=r=>r.test(s);
+  if(has(/тапсырыс|өтінім|буйрутма|фармоиш|дархост|buyurtma|заказ|заявк|order|request|contact|aloqa|связ/))return begin();
+  if(has(/баға|мерзім|баасы|мөөнөт|нарх|мӯҳлат|narx|muddat|qancha|цен|стоим|срок|сколько|price|fee|cost|how long/))return say(tr('caP'));
+  if(has(/тіл|тил|забон|language|язык|tillar/))return say(tr('caQ'));
+  if(has(/қызмет|кызмат|хизмат|xizmat|mhxs|tahlil|audit|byudjet|услуг|мсфо|анализ|аудит|бюджет|service|ifrs|analysis|budget/))return say(tr('caS'));
+  say(tr('caX'));
+}
+function openChat(open){$('chat').hidden=!open;$('chatToggle').setAttribute('aria-expanded',open);if(open)$('chatInput').focus();else $('chatToggle').focus()}
+$('chatToggle').onclick=()=>openChat($('chat').hidden);
+$('chatClose').onclick=()=>openChat(false);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('chat').hidden)openChat(false)});
+$('chatForm').addEventListener('submit',e=>{e.preventDefault();const q=$('chatInput').value.trim();if(!q)return;$('chatInput').value='';say(q,true);reply(q)});
+// Visitor's country from the device time zone (no network lookup), else browser language
+function detectLang(tz,prefs){
+  const zones={uz:/^Asia\/(Tashkent|Samarkand)$/,kk:/^Asia\/(Almaty|Aqtau|Aqtobe|Atyrau|Oral|Qostanay|Qyzylorda)$/,ky:/^Asia\/Bishkek$/,tg:/^Asia\/Dushanbe$/,
+    ru:/^(Europe\/(Moscow|Kaliningrad|Samara|Kirov|Volgograd|Astrakhan|Saratov|Ulyanovsk|Minsk)|Asia\/(Yekaterinburg|Omsk|Novosibirsk|Barnaul|Tomsk|Novokuznetsk|Krasnoyarsk|Irkutsk|Chita|Yakutsk|Khandyga|Vladivostok|Ust-Nera|Magadan|Sakhalin|Srednekolymsk|Kamchatka|Anadyr))$/};
+  for(const l in zones)if(zones[l].test(tz))return l;
+  for(const p of prefs){const l=p.slice(0,2).toLowerCase();if(LANGS.includes(l))return l}
+  return 'en';
+}
+let local='en';try{local=detectLang(Intl.DateTimeFormat().resolvedOptions().timeZone||'',navigator.languages||[])}catch(e){}
+document.querySelector('.langs').prepend(document.querySelector(`[data-l="${local}"]`));
+let saved=local;try{saved=localStorage.getItem('lang-choice')||local}catch(e){}
+setLang(LANGS.includes(saved)?saved:local);
+window.chatReady=true;startChat();
+</script>
+</body>
+</html>
